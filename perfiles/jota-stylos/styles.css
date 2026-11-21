@@ -171,9 +171,8 @@ button { font: inherit; }
     border-radius: 50%;
     background: var(--deep);
     object-fit: cover;
+    object-position: center 20%;
 }
-
-.hero-portrait figcaption { margin-top: 1.4rem; color: #e3ede6; font-size: .8rem; }
 
 .button {
     display: inline-flex;
@@ -339,7 +338,6 @@ button { font: inherit; }
     }
     .hero-portrait { width: clamp(8.25rem, 40vw, 12rem); }
     .portrait-frame { box-shadow: 0 0 0 .42rem #e7c98220, 0 0 0 .82rem #e7c98210, 0 .65rem 1.65rem #061b19a6; }
-    .hero-portrait figcaption { margin-top: .95rem; }
     .location { justify-content: center; margin-bottom: .65rem; }
     .location::before { display: none; }
     .hero h1 { font-size: clamp(3.15rem, 11vw, 4.3rem); }

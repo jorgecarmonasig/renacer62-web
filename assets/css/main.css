@@ -1262,6 +1262,20 @@ section {
     line-height: 1.4;
 }
 
+.mission__card .mission__detail {
+    margin-top: 1rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.services__cta-note a {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
 .services__cta-text p + p {
     margin-top: 1rem;
 }

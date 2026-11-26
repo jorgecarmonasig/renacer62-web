@@ -80,12 +80,12 @@
 
 </head>
 
-<body>
+<body id="inicio">
 
     <header class="header">
         <div class="container header__content">
 
-            <a href="/" class="header__logo" aria-label="Renacer 62 - Inicio">
+            <a href="#inicio" class="header__logo" aria-label="Renacer 62 - Inicio">
                 <img
                     src="assets/brand/r62-logo-principal.svg"
                     alt="Renacer 62"
@@ -107,6 +107,7 @@
                 <a href="#filosofia">Filosofía</a>
                 <a href="#servicios">Servicios</a>
                 <a href="#experiencia">Experiencia</a>
+                <a href="#quienes-somos">Quiénes somos</a>
                 <a href="#contacto">Contacto</a>
             </nav>
 
@@ -199,6 +200,37 @@
             </div>
         </section> <!--approach-->
 
+        <!--MISION Y VISION-->
+        <section class="mission" id="mision">
+            <div class="container">
+
+                <p class="section-label">Misión y visión</p>
+
+                <div class="mission__grid">
+
+                    <article class="mission__card">
+                        <h3>Misión</h3>
+                        <p>
+                            Ayudamos a las empresas a ver con claridad cómo
+                            trabajan y a convertir esa claridad en un plan
+                            realista de mejora.
+                        </p>
+                    </article>
+
+                    <article class="mission__card mission__card--vision">
+                        <h3>Visión</h3>
+                        <p>
+                            Que las organizaciones trabajen sobre la misma
+                            realidad y usen la tecnología con criterio,
+                            no por moda.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section> <!--mission-->
+
         <!--SERVICES-->
         <section class="services" id="servicios">
             <div class="container">
@@ -241,41 +273,69 @@
                     <article class="service">
                         <span class="service__number">03</span>
 
-                        <h3>Soluciones digitales</h3>
+                        <h3>Aplicativos a medida</h3>
 
                         <p>
-                            Diseñamos herramientas adaptadas a la realidad de cada
-                            organización, desde aplicaciones y automatizaciones
-                            hasta soluciones web y sistemas de información.
+                            Diseñamos y desarrollamos aplicaciones adaptadas a
+                            cómo trabaja tu equipo. Podemos ayudarte a registrar
+                            información, hacer seguimiento a tus operaciones o
+                            reunir tus datos en un solo lugar.
                         </p>
                     </article>
 
                 </div>
 
-                <!--DIAGNOSTICO DE PROCESOS-->
+                <!--DIAGNOSTICO DE PROCESOS R62-->
                 <div class="services__cta" id="diagnostico">
 
                     <div class="services__cta-text">
                         <p class="section-label">Empieza por aquí</p>
 
-                        <h3>Diagnóstico de procesos</h3>
+                        <h3>Diagnóstico de procesos R62</h3>
 
                         <p>
-                            Cuéntanos cómo trabaja hoy tu empresa en marketing, ventas,
-                            entrega y administración. Con tus respuestas preparamos el
-                            mapa de tus procesos y el procedimiento paso a paso de cada uno.
+                            Descubre cómo trabaja hoy tu empresa, qué mejorar primero
+                            y qué proteger antes de conectar nada.
                         </p>
 
+                        <p>
+                            Respondes un cuestionario sobre marketing, ventas, entrega
+                            y administración (30 a 45 minutos, en varias veces si quieres),
+                            solo o con nuestro acompañamiento. Con tus respuestas preparamos
+                            el mapa de tus procesos, las oportunidades de mejora, una revisión
+                            de seguridad y una hoja de ruta a tres meses.
+                        </p>
+
+                        <ul class="services__cta-list">
+                            <li>Primero optimizar, luego automatizar, y la inteligencia artificial solo donde tenga sentido.</li>
+                            <li>No pedimos datos de tus clientes ni contraseñas, y no accedemos a ningún sistema.</li>
+                            <li>Lo que no sabemos queda marcado como «por confirmar»: no inventamos cifras.</li>
+                        </ul>
+
                         <p class="services__cta-note">
-                            Son unos 30-45 minutos y puedes hacerlo en varias veces.
-                            No pedimos datos de tus clientes ni contraseñas: tus respuestas
-                            se quedan en tu navegador hasta que nos envías el archivo.
+                            Explora el informe de Reformas Aranda, una empresa
+                            ficticia de reformas, para ver cómo se presentan
+                            las cuatro fases del diagnóstico.
                         </p>
                     </div>
 
-                    <a href="/diagnostico/" class="button button--primary">
-                        Empezar el cuestionario
-                    </a>
+                    <div class="services__cta-actions">
+                        <a href="diagnostico/index.html" class="button button--primary">
+                            Empezar el cuestionario
+                        </a>
+
+                        <a href="assets/docs/brochure-diagnostico-r62.pdf" class="button button--secondary" target="_blank" rel="noopener noreferrer">
+                            Abrir el brochure (PDF)
+                        </a>
+
+                        <a href="diagnostico/reformas-aranda/index.html" class="button button--secondary" target="_blank" rel="noopener noreferrer">
+                            Ver un diagnóstico completo
+                        </a>
+
+                        <a href="https://wa.me/573148454527?text=Hola%2C%20quiero%20agendar%20una%20conversaci%C3%B3n%20de%2030%20minutos%20sobre%20el%20Diagn%C3%B3stico%20de%20procesos%20R62." class="button button--secondary" target="_blank" rel="noopener noreferrer">
+                            Agendar una conversación de 30 minutos
+                        </a>
+                    </div>
 
                 </div>
 
@@ -311,14 +371,14 @@
                         </p>
 
                         <a
-                            href="/perfiles/jorge-carmona/"
+                            href="perfiles/jorge-carmona/index.html"
                             class="button button--primary"
                         >
                             Ver perfil de ejemplo
                         </a>
 
                         <a
-                            href="/perfil-digital/"
+                            href="perfil-digital/index.html"
                             class="button button--secondary"
                         >
                             Quiero mi perfil digital
@@ -379,7 +439,7 @@
                         <li>Con WhatsApp, formulario de contacto y redes</li>
                     </ul>
 
-                    <a href="/pagina-web/" class="button button--gold">
+                    <a href="pagina-web/index.html" class="button button--gold">
                         Quiero mi página web
                     </a>
 
@@ -635,6 +695,53 @@
             </div>
         </section> <!--experience-->
 
+        <section class="team" id="quienes-somos" aria-labelledby="team-title">
+            <div class="container">
+                <h2 id="team-title">Quiénes somos</h2>
+                <p class="team__intro">
+                    Somos Jorge y Miguel. En Renacer 62 combinamos nuestra experiencia
+                    en procesos, datos y tecnología para entender cómo trabaja tu
+                    empresa y desarrollar soluciones para su día a día.
+                </p>
+
+                <div class="team__grid">
+                    <article class="team__member">
+                        <img src="assets/img/perfiles/jorge-carmona.png" width="88" height="88" loading="lazy" alt="">
+                        <div class="team__bio">
+                            <h3>Jorge Carmona</h3>
+                            <p class="team__role">
+                                Geólogo, especialista en informática y computación
+                                y en sistemas de información geográfica.
+                            </p>
+                            <p>
+                                Analiza cómo trabajan los equipos y desarrolla
+                                aplicaciones para organizar información y simplificar tareas.
+                            </p>
+                            <a class="button button--secondary" href="perfiles/jorge-carmona/index.html"
+                               aria-label="Ver perfil de Jorge Carmona">Ver perfil</a>
+                        </div>
+                    </article>
+
+                    <article class="team__member">
+                        <img src="perfiles/miguel-carmona/img/miguel.jpeg" width="88" height="88" loading="lazy" alt="">
+                        <div class="team__bio">
+                            <h3>Miguel Ángel Carmona Galindo</h3>
+                            <p class="team__role">
+                                Ingeniero mecatrónico, especialista en inteligencia
+                                artificial y análisis de datos.
+                            </p>
+                            <p>
+                                Integra datos de distintas fuentes y automatiza reportes
+                                para facilitar el seguimiento de las operaciones.
+                            </p>
+                            <a class="button button--secondary" href="perfiles/miguel-carmona/index.html"
+                               aria-label="Ver perfil de Miguel Ángel Carmona Galindo">Ver perfil</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <!--CONTACT-->
         <section class="contact" id="contacto">
             <div class="container contact__content">
@@ -652,9 +759,14 @@
                     convertirse en una solución, conversemos.
                 </p>
 
-                <a href="mailto:jorgecarmonasig@gmail.com" class="button button--contact">
-                    Cuéntanos tu problema
+                <a href="https://wa.me/573148454527?text=Hola%2C%20quiero%20contarles%20mi%20problema." class="button button--contact" target="_blank" rel="noopener noreferrer">
+                    Escríbenos por WhatsApp
                 </a>
+
+                <p class="contact__alt">
+                    o por correo a
+                    <a href="mailto:jorgecarmonasig@gmail.com">jorgecarmonasig@gmail.com</a>
+                </p>
 
             </div>
         </section> <!--contact-->
@@ -665,7 +777,7 @@
             <div class="container footer__content">
 
                 <a
-                    href="/"
+                    href="#inicio"
                     class="footer__brand"
                     aria-label="Renacer 62 - Inicio"
                 >
@@ -686,11 +798,27 @@
                     </a>
 
                     <a
-                        href="https://linkedin.com/in/jorgehenrycarmona"
+                        href="https://wa.me/573148454527"
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        LinkedIn
+                        WhatsApp
+                    </a>
+
+                    <a
+                        href="https://www.instagram.com/renacer_62/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Renacer 62 en Instagram
+                    </a>
+
+                    <a
+                        href="https://www.linkedin.com/in/jorgecarmona62/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Jorge Carmona en LinkedIn
                     </a>
 
                 </div>

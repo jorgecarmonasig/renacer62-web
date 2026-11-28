@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cómo funciona el Diagnóstico de procesos R62 | Renacer 62</title>
+<meta name="description" content="Del cuestionario a tu plan de tres meses: mira en una página cómo funciona el Diagnóstico de procesos R62 y qué recibes.">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/variables.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--color-text);background:var(--color-background);line-height:1.55}
+h1,h2,h3{font-family:var(--font-title);line-height:1.15;color:var(--color-primary)}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+.top{background:#fff;border-bottom:1px solid rgba(11,45,75,.1)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:.8rem}
+.top img{height:40px;display:block}
+.top a.volver{font-size:.95rem;font-weight:600;color:var(--color-primary);text-decoration:none}
+.top a.volver:hover{text-decoration:underline}
+
+.hero{background:var(--color-primary);color:#fff;text-align:center;padding:clamp(3rem,7vw,5.5rem) 0 clamp(4rem,8vw,6.5rem)}
+.hero .et{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:#e3c27d;font-weight:600}
+.hero h1{color:#fff;font-size:clamp(2rem,5vw,3.4rem);margin:.8rem auto 1rem;max-width:20ch}
+.hero h1 span{color:#e3c27d}
+.hero p{max-width:52ch;margin:0 auto;color:rgba(255,255,255,.85);font-size:1.1rem}
+
+section{padding:clamp(3rem,6vw,5rem) 0}
+.etq{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--color-secondary);text-align:center}
+section h2{font-size:clamp(1.6rem,3.5vw,2.4rem);text-align:center;margin:.5rem auto 2.5rem;max-width:24ch}
+
+/* RECORRIDO */
+.recorrido{margin-top:-3.2rem;padding-top:0;position:relative}
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border-radius:var(--radius-large);box-shadow:0 18px 50px rgba(11,45,75,.15);padding:2rem 1rem}
+.paso{text-align:center;padding:0 1rem;position:relative}
+.paso+.paso::before{content:"";position:absolute;left:-14px;top:34px;width:28px;height:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B1843B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat}
+.circ{width:76px;height:76px;margin:0 auto .9rem;border-radius:50%;background:var(--color-background);display:grid;place-items:center;position:relative}
+.circ svg{width:38px;height:38px;stroke:var(--color-primary);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.circ b{position:absolute;top:-4px;right:-4px;width:26px;height:26px;border-radius:50%;background:var(--color-secondary);color:#fff;font:600 .85rem var(--font-title);display:grid;place-items:center}
+.paso h3{font-size:1.05rem;margin-bottom:.35rem}
+.paso p{font-size:.92rem;color:var(--color-text-light)}
+.tiempo{display:inline-block;margin-top:.6rem;padding:.2rem .7rem;border-radius:99px;background:rgba(177,132,59,.15);color:#7a5a1d;font-size:.78rem;font-weight:600}
+
+/* LO QUE RECIBES */
+.recibes{background:#fff}
+.entregas{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.entrega{background:var(--color-background);border-radius:var(--radius-medium);padding:1.5rem 1.25rem 1.4rem;border-top:5px solid var(--c);position:relative;display:flex;flex-direction:column}
+.entrega .fase{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.entrega .dib{height:96px;margin:.8rem 0 1rem;display:grid;place-items:center}
+.entrega .dib svg{width:100%;height:100%;max-width:150px}
+.entrega h3{font-size:1.15rem;margin-bottom:.4rem}
+.entrega p{font-size:.92rem;color:var(--color-text-light)}
+.entrega .sale{margin-top:auto;padding-top:1rem;font-size:.85rem;font-weight:600;color:var(--color-primary);display:flex;gap:.45rem;align-items:flex-start}
+.entrega .sale::before{content:"✓";color:var(--c);font-weight:700}
+.entrega+.entrega::before{content:"";position:absolute;left:-1.1rem;top:50%;width:20px;height:20px;transform:translateY(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B1843B' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;z-index:2}
+.nota-ej{text-align:center;margin-top:1.5rem;font-size:.9rem;color:var(--color-text-light)}
+
+/* AREAS */
+.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.area{background:#fff;border-radius:var(--radius-medium);padding:1.4rem 1rem;text-align:center;box-shadow:0 4px 18px rgba(11,45,75,.07)}
+.area .ic{width:60px;height:60px;border-radius:16px;margin:0 auto .8rem;display:grid;place-items:center;background:var(--c)}
+.area .ic svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.area h3{font-size:1.05rem}
+.area p{font-size:.88rem;color:var(--color-text-light);margin-top:.3rem}
+.area-pie{text-align:center;margin-top:1.5rem;color:var(--color-text-light);font-size:.95rem}
+
+/* PLAN 3 MESES */
+.plan{background:var(--color-primary);color:#fff}
+.plan .etq{color:#e3c27d}
+.plan h2{color:#fff}
+.meses{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.mes{text-align:center;padding:0 1rem;position:relative}
+.mes .pt{width:54px;height:54px;border-radius:50%;background:#e3c27d;color:var(--color-primary);font:700 1.2rem var(--font-title);display:grid;place-items:center;margin:0 auto 1rem;position:relative;z-index:1}
+.mes::before{content:"";position:absolute;top:27px;left:0;right:0;height:3px;background:rgba(227,194,125,.45)}
+.mes:first-child::before{left:50%}
+.mes:last-child::before{right:50%}
+.mes h3{color:#fff;font-size:1.1rem;margin-bottom:.3rem}
+.mes p{font-size:.92rem;color:rgba(255,255,255,.8)}
+
+/* PRINCIPIOS */
+.princ{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.pr{background:#fff;border-radius:var(--radius-medium);padding:1.4rem;display:flex;gap:1rem;align-items:flex-start;box-shadow:0 4px 18px rgba(11,45,75,.07)}
+.pr svg{flex:0 0 40px;width:40px;height:40px;stroke:var(--color-secondary);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pr p{font-size:.95rem}
+.pr strong{display:block;color:var(--color-primary);font-family:var(--font-title);margin-bottom:.2rem}
+
+/* CTA */
+.cta{text-align:center;padding-top:1rem}
+.btn{display:inline-block;padding:.95rem 1.7rem;border-radius:99px;font-weight:600;text-decoration:none;font-family:var(--font-body)}
+.btn-p{background:var(--color-primary);color:#fff}
+.btn-p:hover{background:#08223a}
+.btn-g{background:transparent;border:2px solid var(--color-primary);color:var(--color-primary)}
+.cta .fila{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.cta small{display:block;margin-top:1.4rem;color:var(--color-text-light)}
+.cta small a{color:var(--color-primary);font-weight:600}
+footer{padding:2rem 0;text-align:center;font-size:.85rem;color:var(--color-text-light)}
+
+/* animación suave */
+@media (prefers-reduced-motion:no-preference){
+ .paso,.entrega,.area,.mes,.pr{animation:sube .6s both}
+ .paso:nth-child(2),.entrega:nth-child(2),.area:nth-child(2),.mes:nth-child(2){animation-delay:.12s}
+ .paso:nth-child(3),.entrega:nth-child(3),.area:nth-child(3),.mes:nth-child(3){animation-delay:.24s}
+ .paso:nth-child(4),.entrega:nth-child(4),.area:nth-child(4){animation-delay:.36s}
+ @keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+
+@media (max-width:900px){
+ .entregas,.areas{grid-template-columns:repeat(2,1fr)}
+ .entrega+.entrega::before{display:none}
+ .princ{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+ .pasos{grid-template-columns:1fr;gap:1.6rem;padding:1.8rem 1rem}
+ .paso+.paso::before{left:50%;top:-1.5rem;transform:translateX(-50%) rotate(90deg)}
+ .meses{grid-template-columns:1fr;gap:1.6rem}
+ .mes::before{display:none}
+}
+@media (max-width:480px){
+ .entregas,.areas{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <a href="../../index.html"><img src="../../assets/brand/r62-logo-principal.svg" alt="Renacer 62"></a>
+  <a class="volver" href="../../index.html#diagnostico">← Volver al sitio</a>
+ </div>
+</header>
+
+<div class="hero">
+ <div class="wrap">
+  <p class="et">Diagnóstico de procesos R62</p>
+  <h1>De tus respuestas a un <span>plan claro</span> de tres meses</h1>
+  <p>Así funciona, paso a paso, y esto es lo que recibes al final.</p>
+ </div>
+</div>
+
+<!-- 1. RECORRIDO -->
+<section class="recorrido">
+ <div class="wrap">
+  <div class="pasos">
+   <div class="paso">
+    <div class="circ"><b>1</b>
+     <svg viewBox="0 0 40 40"><rect x="9" y="5" width="22" height="30" rx="3"/><path d="M14 14h12M14 20h12M14 26h7"/></svg></div>
+    <h3>Respondes el cuestionario</h3>
+    <p>Cuentas cómo trabaja hoy tu empresa, solo o con nuestro acompañamiento.</p>
+    <span class="tiempo">30 a 45 min, en varias veces si quieres</span>
+   </div>
+   <div class="paso">
+    <div class="circ"><b>2</b>
+     <svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="9"/><path d="M24 24l9 9"/><path d="M13 17l3 3 5-6"/></svg></div>
+    <h3>Analizamos tus respuestas</h3>
+    <p>Ordenamos tus procesos y buscamos qué mejorar y qué proteger.</p>
+    <span class="tiempo">Trabajo de Renacer 62</span>
+   </div>
+   <div class="paso">
+    <div class="circ"><b>3</b>
+     <svg viewBox="0 0 40 40"><circle cx="14" cy="15" r="5"/><circle cx="27" cy="17" r="4"/><path d="M5 32c0-6 4-9 9-9s9 3 9 9M24 25c5-1 11 1 11 7"/></svg></div>
+    <h3>Validamos contigo</h3>
+    <p>Confirmamos juntos lo que quedó «por confirmar», sin inventar cifras.</p>
+    <span class="tiempo">Una sesión con tu equipo</span>
+   </div>
+   <div class="paso">
+    <div class="circ"><b>4</b>
+     <svg viewBox="0 0 40 40"><path d="M10 5h15l7 7v23H10z"/><path d="M25 5v7h7"/><path d="M15 22h12M15 28h8"/></svg></div>
+    <h3>Recibes tu informe</h3>
+    <p>Un documento completo y fácil de recorrer, listo para actuar.</p>
+    <span class="tiempo">Tu plan a tres meses</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 2. LO QUE RECIBES -->
+<section class="recibes">
+ <div class="wrap">
+  <p class="etq">Lo que recibes</p>
+  <h2>Un informe en cuatro partes que se conectan</h2>
+  <div class="entregas">
+
+   <article class="entrega" style="--c:#7c3aed">
+    <span class="fase">Fase 1</span>
+    <div class="dib"><svg viewBox="0 0 150 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+     <rect x="8" y="34" width="34" height="26" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+     <rect x="58" y="8" width="34" height="26" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+     <rect x="58" y="62" width="34" height="26" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+     <rect x="108" y="34" width="34" height="26" rx="6" fill="#7c3aed" stroke="#7c3aed" stroke-width="2"/>
+     <path d="M42 47l16-26M42 47l16 28M92 21l16 26M92 75l16-28" stroke="#7c3aed" stroke-width="2"/></svg></div>
+    <h3>Entender cómo trabajas</h3>
+    <p>El mapa de tus procesos y una guía paso a paso de cada uno.</p>
+    <span class="sale">Ves tu empresa en un solo dibujo</span>
+   </article>
+
+   <article class="entrega" style="--c:#0284c7">
+    <span class="fase">Fase 2</span>
+    <div class="dib"><svg viewBox="0 0 150 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M20 84h112" stroke="#0284c7" stroke-width="2"/>
+     <rect x="26" y="52" width="22" height="32" rx="3" fill="#bae6fd"/>
+     <rect x="64" y="34" width="22" height="50" rx="3" fill="#7dd3fc"/>
+     <rect x="102" y="14" width="22" height="70" rx="3" fill="#0284c7"/>
+     <path d="M37 40l38-16 27-12" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 4"/>
+     <path d="M95 10l9 2-3 9" stroke="#0284c7" stroke-width="2"/></svg></div>
+    <h3>Identificar qué mejorar</h3>
+    <p>Oportunidades basadas en lo que contó tu equipo, ordenadas por impacto.</p>
+    <span class="sale">Sabes qué mejorar primero</span>
+   </article>
+
+   <article class="entrega" style="--c:#059669">
+    <span class="fase">Fase 3</span>
+    <div class="dib"><svg viewBox="0 0 150 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M75 8l40 14v26c0 22-17 36-40 44-23-8-40-22-40-44V22z" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+     <path d="M57 48l13 13 24-26" stroke="#059669" stroke-width="5"/></svg></div>
+    <h3>Revisar qué proteger</h3>
+    <p>Riesgos de seguridad y condiciones para aplicar cada mejora con cuidado.</p>
+    <span class="sale">Mejoras sin poner nada en riesgo</span>
+   </article>
+
+   <article class="entrega" style="--c:#d97706">
+    <span class="fase">Fase 4</span>
+    <div class="dib"><svg viewBox="0 0 150 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M10 70h130" stroke="#d97706" stroke-width="2"/>
+     <circle cx="28" cy="70" r="8" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+     <circle cx="75" cy="70" r="8" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+     <circle cx="122" cy="70" r="8" fill="#d97706" stroke="#d97706" stroke-width="2"/>
+     <path d="M122 62V22" stroke="#d97706" stroke-width="2"/>
+     <path d="M122 22h18l-5 7 5 7h-18" fill="#d97706" stroke="#d97706" stroke-width="2"/></svg></div>
+    <h3>Definir por dónde empezar</h3>
+    <p>Un plan de tres meses con las acciones en el orden en que conviene hacerlas.</p>
+    <span class="sale">Sales con un camino concreto</span>
+   </article>
+
+  </div>
+  <p class="nota-ej">¿Quieres ver cómo se ve cada parte con datos reales de ejemplo? Abajo hay un informe completo.</p>
+ </div>
+</section>
+
+<!-- 3. AREAS -->
+<section>
+ <div class="wrap">
+  <p class="etq">Qué revisamos</p>
+  <h2>Las cuatro áreas por donde pasa tu negocio</h2>
+  <div class="areas">
+   <div class="area" style="--c:#7c3aed">
+    <div class="ic"><svg viewBox="0 0 32 32"><path d="M5 13v6l16 6V7z"/><path d="M21 12c3 1 4 3 4 4s-1 3-4 4M9 20l2 7h4l-2-6"/></svg></div>
+    <h3>Marketing</h3><p>Cómo te encuentran y te conocen tus clientes.</p></div>
+   <div class="area" style="--c:#0284c7">
+    <div class="ic"><svg viewBox="0 0 32 32"><path d="M4 16h6l4-5 4 10 4-5h6"/><path d="M4 26h24"/></svg></div>
+    <h3>Ventas</h3><p>Del primer contacto al trato cerrado.</p></div>
+   <div class="area" style="--c:#059669">
+    <div class="ic"><svg viewBox="0 0 32 32"><path d="M4 11l12-6 12 6v14H4z"/><path d="M12 25v-8h8v8"/></svg></div>
+    <h3>Entrega</h3><p>Cómo cumples lo que vendiste.</p></div>
+   <div class="area" style="--c:#d97706">
+    <div class="ic"><svg viewBox="0 0 32 32"><rect x="5" y="4" width="22" height="24" rx="3"/><path d="M10 10h12M10 16h4M18 16h4M10 22h4M18 22h4"/></svg></div>
+    <h3>Administración</h3><p>Facturas, cobros y el orden de la casa.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4. PLAN -->
+<section class="plan">
+ <div class="wrap">
+  <p class="etq">Tu hoja de ruta</p>
+  <h2>Tres meses, una acción a la vez</h2>
+  <div class="meses">
+   <div class="mes"><div class="pt">1</div><h3>Primero lo urgente</h3><p>Protegemos lo que hoy está expuesto y ordenamos lo básico.</p></div>
+   <div class="mes"><div class="pt">2</div><h3>Después, optimizar</h3><p>Simplificamos los pasos que más tiempo consumen.</p></div>
+   <div class="mes"><div class="pt">3</div><h3>Al final, automatizar</h3><p>Automatizamos y usamos IA solo donde tenga sentido.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 5. PRINCIPIOS -->
+<section>
+ <div class="wrap">
+  <p class="etq">Nuestro compromiso</p>
+  <h2>Tres reglas que no se negocian</h2>
+  <div class="princ">
+   <div class="pr">
+    <svg viewBox="0 0 40 40"><path d="M6 30l8-8 6 6 14-16"/><path d="M26 12h8v8"/></svg>
+    <p><strong>Primero optimizar</strong>Antes de automatizar, mejoramos el proceso. La inteligencia artificial, solo donde tenga sentido.</p></div>
+   <div class="pr">
+    <svg viewBox="0 0 40 40"><rect x="9" y="18" width="22" height="16" rx="3"/><path d="M14 18v-5a6 6 0 0 1 12 0v5"/><path d="M20 24v4"/></svg>
+    <p><strong>Tus datos, a salvo</strong>No pedimos datos de tus clientes ni contraseñas, y no accedemos a ningún sistema.</p></div>
+   <div class="pr">
+    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M16 16a4 4 0 1 1 5 4c-1 1-1 2-1 3M20 28v1"/></svg>
+    <p><strong>Cero cifras inventadas</strong>Lo que no sabemos queda marcado como «por confirmar» y lo resolvemos contigo.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+ <div class="wrap">
+  <div class="fila">
+   <a class="btn btn-p" href="../index.html">Empezar el cuestionario</a>
+   <a class="btn btn-g" href="https://wa.me/573148454527?text=Hola%2C%20quiero%20agendar%20una%20conversaci%C3%B3n%20de%2030%20minutos%20sobre%20el%20Diagn%C3%B3stico%20de%20procesos%20R62." target="_blank" rel="noopener noreferrer">Agendar una conversación de 30 minutos</a>
+  </div>
+  <small>¿Quieres ver cómo queda el resultado? <a href="../reformas-aranda/index.html" target="_blank" rel="noopener noreferrer">Abre un diagnóstico completo de ejemplo</a> (empresa ficticia).</small>
+ </div>
+</section>
+
+<footer><div class="wrap">© 2026 Renacer 62</div></footer>
+
+</body>
+</html>

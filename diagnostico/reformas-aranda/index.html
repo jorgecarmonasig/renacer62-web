@@ -1991,83 +1991,6 @@ main > section[id^="fase"], #resumen-global { padding-top: 64px; max-width: 1100
   .ver, .sem, .cifra { box-shadow: none; break-inside: avoid; }
   .matriz { max-width: 100%; }
 }
-
-/* Mapa conceptual del informe de ejemplo */
-.mapa-resultados {
-  margin: 0 0 24px;
-  padding: clamp(16px, 3vw, 28px);
-  border: 1px solid var(--linea);
-  border-top: 3px solid var(--acento);
-  border-radius: var(--radio);
-  background: var(--papel);
-}
-.mapa-resultados h3 { color: var(--marca); }
-.mapa-resultados > p, .mapa-resultados figcaption { max-width: 76ch; }
-.mapa-resultados__ciclo {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 3.5rem minmax(0, 1fr);
-  grid-template-rows: auto 2.25rem auto;
-  grid-template-areas: "procesos ida mejoras" ". . ." "plan vuelta seguridad";
-  margin: 20px 0;
-  padding: 0;
-  list-style: none;
-}
-.mapa-resultados__ciclo li { position: relative; }
-.mapa-resultados__ciclo li:nth-child(1) { grid-area: procesos; }
-.mapa-resultados__ciclo li:nth-child(2) { grid-area: mejoras; }
-.mapa-resultados__ciclo li:nth-child(3) { grid-area: seguridad; }
-.mapa-resultados__ciclo li:nth-child(4) { grid-area: plan; }
-.mapa-resultados__ciclo a {
-  display: flex;
-  align-items: start;
-  gap: 12px;
-  height: 100%;
-  padding: 14px;
-  border: 1px solid var(--linea);
-  border-radius: var(--radio);
-  background: var(--fondo);
-  text-decoration: none;
-}
-.mapa-resultados__ciclo a:hover { border-color: var(--marca); }
-.mapa-resultados__ciclo a:focus-visible { outline: 2px solid var(--marca); outline-offset: 3px; }
-.mapa-resultados__numero {
-  display: grid;
-  place-items: center;
-  flex: 0 0 1.75rem;
-  height: 1.75rem;
-  border-radius: 50%;
-  background: var(--marca);
-  color: var(--papel);
-  font-weight: 700;
-}
-.mapa-resultados__ciclo strong, .mapa-resultados__ciclo small { display: block; }
-.mapa-resultados__ciclo strong { text-decoration: underline; text-underline-offset: .15em; }
-.mapa-resultados__ciclo small { margin-top: 3px; color: var(--suave); font-size: .9rem; }
-.mapa-resultados__ciclo::before, .mapa-resultados__ciclo::after,
-.mapa-resultados__ciclo li::after {
-  display: grid;
-  place-items: center;
-  color: var(--marca);
-  font-size: 1.5rem;
-  line-height: 1;
-  pointer-events: none;
-}
-.mapa-resultados__ciclo::before { content: "→" / ""; grid-area: ida; }
-.mapa-resultados__ciclo::after { content: "←" / ""; grid-area: vuelta; }
-.mapa-resultados__ciclo li::after { position: absolute; inset: 100% 0 auto; height: 2.25rem; }
-.mapa-resultados__ciclo li:nth-child(1)::after { content: "↑" / ""; }
-.mapa-resultados__ciclo li:nth-child(2)::after { content: "↓" / ""; }
-.mapa-resultados figcaption { color: var(--suave); }
-.mapa-resultados figcaption p { margin: 0; }
-.mapa-resultados figcaption p + p { margin-top: .55rem; }
-@media screen and (max-width: 640px) {
-  .mapa-resultados__ciclo { display: flex; flex-direction: column; gap: 1.75rem; }
-  .mapa-resultados__ciclo::before, .mapa-resultados__ciclo::after { display: none; }
-  .mapa-resultados__ciclo li:not(:last-child)::after { content: "↓" / ""; height: 1.75rem; }
-}
-@media print {
-  .mapa-resultados { break-inside: avoid; }
-}
 </style>
 </head>
 <body>
@@ -2094,40 +2017,6 @@ main > section[id^="fase"], #resumen-global { padding-top: 64px; max-width: 1100
 
 <main>
 <section id="resumen-global"><p class="etiqueta-fase">Resumen</p><h2>Lo esencial de un vistazo</h2>
-  <figure class="mapa-resultados" id="mapa-resultados" aria-labelledby="mapa-resultados-titulo">
-    <h3 id="mapa-resultados-titulo">Mapa conceptual de resultados</h3>
-    <p>Tu diagnóstico incluye un informe completo con el mapa de tus procesos, las mejoras propuestas, la revisión de seguridad y un plan de tres meses. Este resumen visual te muestra cómo se conectan esas cuatro partes. Selecciona una fase para ver su detalle.</p>
-    <ol class="mapa-resultados__ciclo" role="list">
-      <li>
-        <a href="#fase1">
-          <span class="mapa-resultados__numero">1</span>
-          <span><strong>Entender cómo trabajas</strong><small>Mapa de procesos y guías paso a paso.</small></span>
-        </a>
-      </li>
-      <li>
-        <a href="#fase2">
-          <span class="mapa-resultados__numero">2</span>
-          <span><strong>Identificar qué mejorar</strong><small>Oportunidades basadas en lo que contó el equipo.</small></span>
-        </a>
-      </li>
-      <li>
-        <a href="#fase3">
-          <span class="mapa-resultados__numero">3</span>
-          <span><strong>Revisar qué proteger</strong><small>Riesgos y condiciones para aplicar las mejoras.</small></span>
-        </a>
-      </li>
-      <li>
-        <a href="#fase4">
-          <span class="mapa-resultados__numero">4</span>
-          <span><strong>Definir por dónde empezar</strong><small>Un plan de tres meses con acciones en orden.</small></span>
-        </a>
-      </li>
-    </ol>
-    <figcaption>
-      <p><strong>En este ejemplo.</strong> El informe documenta nueve procesos e identifica ocho oportunidades. El plan propone proteger las cuentas y ordenar los presupuestos antes de probar automatizaciones.</p>
-      <p>Después de aplicar el plan, revisar qué cambió ayuda a elegir la siguiente mejora.</p>
-    </figcaption>
-  </figure>
 <div class="cifras"><div class="cifra"><b>9</b><span>procesos mapeados</span></div><div class="cifra"><b>45</b><span>pasos documentados</span></div><div class="cifra"><b>8</b><span>oportunidades</span></div><div class="cifra"><b>3</b><span>aptas</span></div><div class="cifra"><b>4</b><span>con condiciones</span></div><div class="cifra alerta"><b>1</b><span>no se proponen</span></div><div class="cifra alerta"><b>3</b><span>bloques de seguridad urgentes</span></div><div class="cifra"><b>3</b><span>meses de hoja de ruta</span></div><div class="cifra"><b>28</b><span>cosas por confirmar (fase 1)</span></div></div>
 <p class="suave">Lo que aparece así <span class="pc">Por confirmar</span> es algo que falta confirmar con el equipo: se ve igual en todo el informe y es la agenda de la sesión de validación.</p></section>
 <div id="fase1"></div>

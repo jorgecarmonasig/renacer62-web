@@ -1304,6 +1304,29 @@ section {
     text-align: center;
 }
 
+.services__cta-example {
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    text-align: center;
+    color: var(--color-text-light);
+}
+
+.services__cta-example a {
+    display: inline-block;
+    margin-left: 0.25rem;
+    padding: 0.2rem 0.75rem;
+    border: 1px solid var(--color-secondary);
+    border-radius: 99px;
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.services__cta-example a:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-surface);
+}
+
 .contact__alt {
     margin-top: 1.25rem;
     font-size: 0.95rem;

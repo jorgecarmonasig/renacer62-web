@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#102a33">
+<title>SIG de campo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="map"></div>
+
+<p id="status" role="status"></p>
+
+<div class="side">
+  <button id="btnZone" type="button">Guardar zona</button>
+  <button id="btnLocate" type="button">Mi ubicación</button>
+  <button id="btnList" type="button">Mis datos</button>
+</div>
+
+<nav class="bar" id="mainBar">
+  <button id="btnPoint" type="button">Punto</button>
+  <button id="btnLine" type="button">Línea</button>
+  <button id="btnSend" type="button" class="primary">Enviar</button>
+</nav>
+
+<nav class="bar" id="drawBar" hidden>
+  <button id="btnCancel" type="button">Cancelar</button>
+  <button id="btnUndo" type="button">Deshacer</button>
+  <button id="btnHere" type="button">Usar mi posición</button>
+  <button id="btnDone" type="button" class="primary">Terminar</button>
+</nav>
+
+<dialog id="editDialog">
+  <form method="dialog">
+    <h2 id="editTitle"></h2>
+    <label>Nombre <input id="editName" maxlength="60" autocomplete="off" enterkeyhint="done"></label>
+    <label>Nota <textarea id="editNote" rows="3" maxlength="300"></textarea></label>
+    <p id="editInfo" class="coords"></p>
+    <button value="send" class="big">Enviar este</button>
+    <div class="row">
+      <button value="delete" class="danger">Borrar</button>
+      <button value="save" class="primary">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="listDialog">
+  <h2>Mis datos</h2>
+  <ul id="list"></ul>
+  <form method="dialog" class="row">
+    <button value="close">Cerrar</button>
+  </form>
+</dialog>
+
+<dialog id="sendDialog">
+  <h2>Enviar</h2>
+  <img id="preview" alt="Imagen del mapa con las coordenadas">
+  <h3>Coordenadas en texto</h3>
+  <pre id="sendText"></pre>
+  <button id="btnCopy" type="button" class="big">Copiar coordenadas</button>
+  <p id="sendHint" role="status"></p>
+  <button id="btnShare" type="button" class="primary big">Enviar imagen y coordenadas</button>
+  <p id="fallback" hidden>Este equipo no envía la imagen directamente. Descárgala y adjúntala al mensaje.</p>
+  <div class="row wrap">
+    <a id="lnkWhatsapp" target="_blank" rel="noopener">Texto por WhatsApp</a>
+    <a id="lnkMail">Texto por correo</a>
+    <a id="lnkImage" download="mapa.jpg">Descargar imagen</a>
+  </div>
+  <form method="dialog" class="row">
+    <button value="close">Cerrar</button>
+  </form>
+</dialog>
+
+<script src="vendor/leaflet.js"></script>
+<script src="geo.js"></script>
+<script src="layers.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

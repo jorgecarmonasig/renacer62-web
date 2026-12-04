@@ -52,7 +52,7 @@ function render() {
       : L.polyline(f.coords, { color: '#ffd400', weight: 6 });
     const label = document.createElement('span');
     label.textContent = f.name;
-    layer.bindTooltip(label, { direction: 'top' });
+    layer.bindTooltip(label, { direction: 'top', permanent: true });
     layer.on('click', (e) => {
       if (mode) { addVertex(e.latlng); return; }
       edit(f);
@@ -123,7 +123,7 @@ function edit(f) {
     }
     save();
     render();
-    if (dialog.returnValue === 'send') sendOne(f);
+    if (dialog.returnValue === 'send') sendItems([f]);
   };
   dialog.showModal();
 }
@@ -177,24 +177,48 @@ map.on('locationerror', (e) => {
 $('btnLocate').onclick = locate;
 
 // ---------- Lista ----------
+const selected = () => {
+  const ids = [...$('list').querySelectorAll('input:checked')].map((c) => Number(c.value));
+  return features.filter((f) => ids.includes(f.id));
+};
+function updateSelection() {
+  const n = selected().length;
+  $('btnSendSelected').disabled = !n;
+  $('btnSendSelected').textContent = n ? `Enviar seleccionados (${n})` : 'Marca lo que quieres enviar';
+}
 $('btnList').onclick = () => {
   const list = $('list');
   list.replaceChildren();
   for (const f of features) {
+    const check = document.createElement('input');
+    check.type = 'checkbox';
+    check.value = f.id;
+    check.onchange = updateSelection;
+    const label = document.createElement('label');
+    label.className = 'check';
+    label.setAttribute('aria-label', `Seleccionar ${f.name}`);
+    label.append(check);
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = f.name;
+    button.textContent = `${f.type === 'point' ? '📍' : '📏'} ${f.name}`;
     button.onclick = () => {
       $('listDialog').close();
       map.fitBounds(L.latLngBounds(f.coords), { maxZoom: 18, padding: [40, 40] });
       edit(f);
     };
     const li = document.createElement('li');
-    li.append(button);
+    li.append(label, button);
     list.append(li);
   }
   if (!features.length) list.textContent = 'Todavía no hay datos. Usa "Punto" o "Línea".';
+  $('btnSendSelected').hidden = !features.length;
+  updateSelection();
   $('listDialog').showModal();
+};
+$('btnSendSelected').onclick = () => {
+  const items = selected();
+  $('listDialog').close();
+  sendItems(items);
 };
 
 // ---------- Envío ----------
@@ -267,16 +291,16 @@ function snapshot(visible) {
 }
 
 let shareData = null;
-// Envía un solo dato: lo centra, espera el satélite (máximo 4 s) y abre el envío.
-async function sendOne(f) {
-  map.fitBounds(L.latLngBounds(f.coords), { maxZoom: 17, padding: [40, 40], animate: false });
+// Envía los datos elegidos: los centra, espera el satélite (máximo 4 s) y abre el envío.
+async function sendItems(items) {
+  map.fitBounds(L.latLngBounds(items.flatMap((f) => f.coords)), { maxZoom: 17, padding: [40, 40], animate: false });
   say('Preparando…', 0);
   const loading = [];
   map.eachLayer((l) => { if (l instanceof L.GridLayer && l.isLoading()) loading.push(new Promise((ok) => l.once('load', ok))); });
   await Promise.race([Promise.all(loading), new Promise((ok) => setTimeout(ok, 4000))]);
   await new Promise((ok) => setTimeout(ok, 300));
   say('', 0);
-  openSend([f]);
+  openSend(items);
 }
 $('btnSend').onclick = () => {
   if (!features.length) { say('Primero marca un punto o una línea.'); return; }

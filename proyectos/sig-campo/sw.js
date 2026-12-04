@@ -1,8 +1,8 @@
 // Guarda solo los archivos de la app para abrirla sin señal.
 // Las zonas guardadas las lee la propia app (layers.js).
-const CACHE = 'sig-app-v7';
+const CACHE = 'sig-app-v8';
 const FILES = ['./', 'index.html', 'styles.css', 'geo.js', 'layers.js', 'app.js', 'manifest.webmanifest',
-  'vendor/leaflet.js', 'vendor/leaflet.css', 'icon-192.png', 'icon-512.png'];
+  'vendor/leaflet.js', 'vendor/leaflet.css', 'icon-192.png', 'icon-512.png', 'logo-r62.svg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

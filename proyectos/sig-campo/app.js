@@ -181,15 +181,31 @@ const selected = () => {
   const ids = [...$('list').querySelectorAll('input:checked')].map((c) => Number(c.value));
   return features.filter((f) => ids.includes(f.id));
 };
+// El id de cada dato es el momento en que se creó: de ahí sale el día (hora del celular).
+const dayOf = (f) => new Date(f.id).toLocaleDateString('es-CO', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+
 function updateSelection() {
   const n = selected().length;
+  const boxes = $('list').querySelectorAll('input');
+  $('btnAll').textContent = boxes.length && n === boxes.length ? 'Quitar marcas' : 'Marcar todos';
   $('btnSendSelected').disabled = !n;
   $('btnSendSelected').textContent = n ? `Enviar seleccionados (${n})` : 'Marca lo que quieres enviar';
 }
-$('btnList').onclick = () => {
+// Muestra los datos del día elegido ('' = todos), los más recientes primero.
+function fillList() {
   const list = $('list');
   list.replaceChildren();
-  for (const f of features) {
+  const day = $('day').value;
+  const items = features.filter((f) => !day || dayOf(f) === day).sort((a, b) => b.id - a.id);
+  let heading = '';
+  for (const f of items) {
+    if (dayOf(f) !== heading) {
+      heading = dayOf(f);
+      const title = document.createElement('li');
+      title.className = 'day';
+      title.textContent = heading;
+      list.append(title);
+    }
     const check = document.createElement('input');
     check.type = 'checkbox';
     check.value = f.id;
@@ -211,9 +227,25 @@ $('btnList').onclick = () => {
     list.append(li);
   }
   if (!features.length) list.textContent = 'Todavía no hay datos. Usa "Punto" o "Línea".';
-  $('btnSendSelected').hidden = !features.length;
+  $('filters').hidden = $('btnSendSelected').hidden = !features.length;
   updateSelection();
+}
+$('btnList').onclick = () => {
+  const counts = new Map();
+  for (const f of [...features].sort((a, b) => b.id - a.id)) counts.set(dayOf(f), (counts.get(dayOf(f)) || 0) + 1);
+  $('day').replaceChildren(
+    new Option(`Todos los días (${features.length})`, ''),
+    ...[...counts].map(([day, n]) => new Option(`${day} (${n})`, day)),
+  );
+  fillList();
   $('listDialog').showModal();
+};
+$('day').onchange = fillList;
+$('btnAll').onclick = () => {
+  const boxes = [...$('list').querySelectorAll('input')];
+  const mark = !boxes.every((b) => b.checked);
+  boxes.forEach((b) => { b.checked = mark; });
+  updateSelection();
 };
 $('btnSendSelected').onclick = () => {
   const items = selected();

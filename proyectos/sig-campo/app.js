@@ -1,11 +1,14 @@
 const STORE = 'sig-campo-v1';
 const POINT_STORE_PREFIX = `${STORE}-punto-`;
+const POINT_STYLE = { color: '#102a33', weight: 3, fillColor: '#ffd400', fillOpacity: 1 };
+const SELECTED_POINT_STYLE = { color: '#fff', weight: 4, fillColor: '#b3261e' };
 const $ = (id) => document.getElementById(id);
 const pointFields = [...$('pointFields').querySelectorAll('input')];
 const pendingPointDetails = new Map();
+const mapSelection = new Set();
 
 let features = load();
-let mode = null;      // null | 'point' | 'line'
+let mode = null;      // null | 'point' | 'line' | 'delete'
 let draft = [];
 let position = null;  // última posición GPS [lat, lng]
 
@@ -32,9 +35,15 @@ function load() {
   }
 }
 
-function save() {
+function save(nextFeatures = features, removed = []) {
+  let saved = false;
   try {
-    localStorage.setItem(STORE, JSON.stringify(features));
+    localStorage.setItem(STORE, JSON.stringify(nextFeatures));
+    features = nextFeatures;
+    saved = true;
+    for (const f of removed) {
+      if (f.type === 'point') pendingPointDetails.set(f.id, {});
+    }
     for (const [id, details] of pendingPointDetails) {
       const key = POINT_STORE_PREFIX + id;
       if (Object.keys(details).length) localStorage.setItem(key, JSON.stringify(details));
@@ -44,6 +53,7 @@ function save() {
   } catch {
     say('No se pudo guardar en este celular. Envía tus datos antes de cerrar.');
   }
+  return saved;
 }
 
 function pointDetails(id) {
@@ -63,15 +73,26 @@ function say(text, ms = 4000) {
 }
 
 function render() {
+  $('btnMapSelect').hidden = !features.some((f) => f.type === 'point');
   drawn.clearLayers();
   for (const f of features) {
-    const layer = f.type === 'point'
-      ? L.circleMarker(f.coords[0], { radius: 10, color: '#102a33', weight: 3, fillColor: '#ffd400', fillOpacity: 1 })
+    const isPoint = f.type === 'point';
+    const layer = isPoint
+      ? L.circleMarker(f.coords[0], { ...POINT_STYLE, radius: mode === 'delete' ? 22 : 10 })
       : L.polyline(f.coords, { color: '#ffd400', weight: 6 });
     const label = document.createElement('span');
     label.textContent = f.name;
     layer.bindTooltip(label, { direction: 'top', permanent: true });
     layer.on('click', (e) => {
+      if (mode === 'delete') {
+        if (!isPoint) return;
+        const marked = !mapSelection.delete(f);
+        if (marked) mapSelection.add(f);
+        layer.setStyle(marked ? SELECTED_POINT_STYLE : POINT_STYLE);
+        label.textContent = marked ? `✓ ${f.name}` : f.name;
+        updateMapSelection();
+        return;
+      }
       if (mode) { addVertex(e.latlng); return; }
       edit(f);
     });
@@ -81,14 +102,24 @@ function render() {
 
 // ---------- Dibujo ----------
 function setMode(next) {
+  const wasDeleting = mode === 'delete';
   mode = next;
+  const deleting = mode === 'delete';
   draft = [];
   $('mainBar').hidden = !!mode;
-  $('drawBar').hidden = !mode;
+  $('drawBar').hidden = !mode || deleting;
+  $('deleteBar').hidden = !deleting;
+  $('sideBar').hidden = deleting;
   $('btnUndo').hidden = $('btnDone').hidden = mode !== 'line';
   renderDraft();
+  if (wasDeleting || deleting) {
+    mapSelection.clear();
+    updateMapSelection();
+    render();
+  }
   if (mode === 'point') say('Toca el mapa para poner el punto', 0);
   else if (mode === 'line') say('Toca el mapa en cada vértice de la línea', 0);
+  else if (deleting) say('Toca los puntos que quieres borrar', 0);
   else say('', 0);
 }
 
@@ -137,18 +168,16 @@ function edit(f) {
   dialog.returnValue = '';
   dialog.onclose = () => {
     if (dialog.returnValue === 'delete') {
-      if (!confirm(`¿Borrar "${f.name}"?`)) return;
-      features = features.filter((x) => x !== f);
-      if (isPoint) pendingPointDetails.set(f.id, {});
-    } else {
-      // Guardar, Enter o cerrar con "atrás": conserva lo escrito.
-      f.name = $('editName').value.trim() || f.name;
-      f.note = $('editNote').value.trim();
-      if (isPoint) {
-        const entries = pointFields.map((input) => [input.name, input.value.trim()]);
-        if (entries.some(([name, value]) => value !== (details[name] || ''))) {
-          pendingPointDetails.set(f.id, Object.fromEntries(entries.filter(([, value]) => value)));
-        }
+      if (confirm(`¿Borrar "${f.name}"?`) && deleteItems([f])) render();
+      return;
+    }
+    // Guardar, Enter o cerrar con "atrás": conserva lo escrito.
+    f.name = $('editName').value.trim() || f.name;
+    f.note = $('editNote').value.trim();
+    if (isPoint) {
+      const entries = pointFields.map((input) => [input.name, input.value.trim()]);
+      if (entries.some(([name, value]) => value !== (details[name] || ''))) {
+        pendingPointDetails.set(f.id, Object.fromEntries(entries.filter(([, value]) => value)));
       }
     }
     save();
@@ -179,6 +208,50 @@ $('btnHere').onclick = () => {
   if (!position) { say('Aún no hay señal GPS. Activa "Mi ubicación" y espera.'); locate(); return; }
   map.panTo(position);
   addVertex(L.latLng(position));
+};
+
+// ---------- Borrado ----------
+function deleteItems(items) {
+  const removed = new Set(items);
+  if (save(features.filter((f) => !removed.has(f)), items)) return true;
+  const message = 'No se pudo borrar. Intenta de nuevo.';
+  if ($('listDialog').open) $('listStatus').textContent = message;
+  else say(message);
+  return false;
+}
+
+function deletePoints(points) {
+  if (!points.length) return false;
+  const description = points.length === 1 ? `el punto "${points[0].name}"` : `${points.length} puntos seleccionados`;
+  return confirm(`¿Borrar ${description}?`) && deleteItems(points);
+}
+
+function deletionMessage(n) {
+  return n === 1 ? 'Se borró 1 punto.' : `Se borraron ${n} puntos.`;
+}
+
+function updateMapSelection() {
+  const n = mapSelection.size;
+  $('btnMapDelete').disabled = !n;
+  $('btnMapDelete').textContent = n ? `Borrar (${n})` : 'Borrar';
+}
+
+function endMapSelection() {
+  setMode(null);
+  const button = $('btnMapSelect').hidden ? $('btnPoint') : $('btnMapSelect');
+  button.focus({ preventScroll: true });
+}
+
+$('btnMapSelect').onclick = () => {
+  setMode('delete');
+  $('btnCancelDelete').focus({ preventScroll: true });
+};
+$('btnCancelDelete').onclick = endMapSelection;
+$('btnMapDelete').onclick = () => {
+  const points = [...mapSelection];
+  if (!deletePoints(points)) return;
+  endMapSelection();
+  say(deletionMessage(points.length));
 };
 
 // ---------- Ubicación ----------
@@ -222,16 +295,23 @@ const selected = () => {
 const dayOf = (f) => new Date(f.id).toLocaleDateString('es-CO', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 
 function updateSelection() {
-  const n = selected().length;
+  const items = selected();
+  const n = items.length;
+  const points = items.filter((f) => f.type === 'point').length;
   const boxes = $('list').querySelectorAll('input');
   $('btnAll').textContent = boxes.length && n === boxes.length ? 'Quitar marcas' : 'Marcar todos';
   $('btnSendSelected').disabled = !n;
   $('btnSendSelected').textContent = n ? `Enviar seleccionados (${n})` : 'Marca lo que quieres enviar';
+  $('btnGoToPoint').disabled = n !== 1 || points !== 1;
+  $('btnListDelete').disabled = !points;
+  $('btnListDelete').textContent = points ? `Borrar (${points})` : 'Borrar puntos';
+  $('btnListDelete').setAttribute('aria-label', points ? `Borrar puntos seleccionados (${points})` : 'Borrar puntos');
 }
 // Muestra los datos del día elegido ('' = todos), los más recientes primero.
 function fillList() {
   const list = $('list');
   list.replaceChildren();
+  $('listStatus').textContent = '';
   const day = $('day').value;
   const items = features.filter((f) => !day || dayOf(f) === day).sort((a, b) => b.id - a.id);
   let heading = '';
@@ -247,9 +327,9 @@ function fillList() {
     check.type = 'checkbox';
     check.value = f.id;
     check.onchange = updateSelection;
+    check.setAttribute('aria-label', `Seleccionar ${f.name}`);
     const label = document.createElement('label');
     label.className = 'check';
-    label.setAttribute('aria-label', `Seleccionar ${f.name}`);
     label.append(check);
     const button = document.createElement('button');
     button.type = 'button';
@@ -264,17 +344,23 @@ function fillList() {
     list.append(li);
   }
   if (!features.length) list.textContent = 'Todavía no hay datos. Usa "Punto" o "Línea".';
-  $('filters').hidden = $('btnSendSelected').hidden = !features.length;
+  $('filters').hidden = $('listButtons').hidden = !features.length;
   updateSelection();
 }
-$('btnList').onclick = () => {
+
+function refreshList(day = '') {
   const counts = new Map();
   for (const f of [...features].sort((a, b) => b.id - a.id)) counts.set(dayOf(f), (counts.get(dayOf(f)) || 0) + 1);
   $('day').replaceChildren(
     new Option(`Todos los días (${features.length})`, ''),
     ...[...counts].map(([day, n]) => new Option(`${day} (${n})`, day)),
   );
+  if (counts.has(day)) $('day').value = day;
   fillList();
+}
+
+$('btnList').onclick = () => {
+  refreshList();
   $('listDialog').showModal();
 };
 $('day').onchange = fillList;
@@ -288,6 +374,20 @@ $('btnSendSelected').onclick = () => {
   const items = selected();
   $('listDialog').close();
   sendItems(items);
+};
+$('btnGoToPoint').onclick = () => {
+  const items = selected();
+  if (items.length !== 1 || items[0].type !== 'point') return;
+  $('listDialog').close();
+  follow = false;
+  map.setView(items[0].coords[0], Math.max(map.getZoom(), 18), { animate: false });
+};
+$('btnListDelete').onclick = () => {
+  const points = selected().filter((f) => f.type === 'point');
+  if (!deletePoints(points)) return;
+  render();
+  refreshList($('day').value);
+  $('listStatus').textContent = deletionMessage(points.length);
 };
 
 // ---------- Envío ----------

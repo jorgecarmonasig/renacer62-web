@@ -21,10 +21,11 @@
 
 <p id="status" role="status"></p>
 
-<div class="side">
+<div class="side" id="sideBar">
   <button id="btnZone" type="button">Guardar zona</button>
   <button id="btnLocate" type="button">Mi ubicación</button>
   <button id="btnList" type="button">Mis datos</button>
+  <button id="btnMapSelect" type="button" class="danger" hidden>Borrar puntos</button>
 </div>
 
 <nav class="bar" id="mainBar">
@@ -38,6 +39,11 @@
   <button id="btnUndo" type="button">Deshacer</button>
   <button id="btnHere" type="button">Usar mi posición</button>
   <button id="btnDone" type="button" class="primary">Terminar</button>
+</nav>
+
+<nav class="bar" id="deleteBar" aria-label="Borrar puntos del mapa" hidden>
+  <button id="btnCancelDelete" type="button">Cancelar</button>
+  <button id="btnMapDelete" type="button" class="danger" disabled>Borrar</button>
 </nav>
 
 <dialog id="editDialog" aria-labelledby="editTitle">
@@ -68,7 +74,16 @@
     <button id="btnAll" type="button" class="big">Marcar todos</button>
   </div>
   <ul id="list"></ul>
-  <button id="btnSendSelected" type="button" class="primary big">Enviar seleccionados</button>
+  <div id="listActions">
+    <p id="listStatus" role="status"></p>
+    <div id="listButtons">
+      <button id="btnSendSelected" type="button" class="primary big">Enviar seleccionados</button>
+      <div class="row">
+        <button id="btnGoToPoint" type="button" disabled>Ir al punto</button>
+        <button id="btnListDelete" type="button" class="danger" disabled>Borrar puntos</button>
+      </div>
+    </div>
+  </div>
   <form method="dialog" class="row">
     <button value="close">Cerrar</button>
   </form>

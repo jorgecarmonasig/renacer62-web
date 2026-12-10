@@ -70,6 +70,9 @@ button:disabled { opacity: .45; }
   display: grid;
   gap: 8px;
 }
+@media (orientation: landscape) and (max-height: 480px) {
+  .side { grid-template-columns: repeat(2, auto); }
+}
 .bar {
   position: fixed;
   z-index: 1000;
@@ -141,6 +144,11 @@ pre {
 #list button { flex: 1; min-width: 0; text-align: left; overflow-wrap: anywhere; }
 .check { display: grid; place-items: center; width: 56px; height: 56px; margin: 0; }
 .check input { width: 32px; height: 32px; margin: 0; accent-color: var(--ink); }
-/* Con listas largas, el botón de enviar queda siempre a la vista. */
-#btnSendSelected { position: sticky; bottom: 0; }
+/* Con listas largas, las acciones quedan a la vista. */
+#listActions { position: sticky; bottom: 0; background: var(--paper); }
+#listStatus { margin: 0; }
+#listStatus:not(:empty) { padding: 8px 0; }
+#listButtons { padding-top: 8px; }
+#listButtons .row { margin-top: 8px; }
+#listButtons .row button { min-width: 0; padding-inline: 8px; }
 #btnSendSelected:disabled { opacity: 1; background: #e4e8ea; }

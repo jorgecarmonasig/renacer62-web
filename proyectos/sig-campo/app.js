@@ -1,5 +1,8 @@
 const STORE = 'sig-campo-v1';
+const POINT_STORE_PREFIX = `${STORE}-punto-`;
 const $ = (id) => document.getElementById(id);
+const pointFields = [...$('pointFields').querySelectorAll('input')];
+const pendingPointDetails = new Map();
 
 let features = load();
 let mode = null;      // null | 'point' | 'line'
@@ -32,8 +35,23 @@ function load() {
 function save() {
   try {
     localStorage.setItem(STORE, JSON.stringify(features));
+    for (const [id, details] of pendingPointDetails) {
+      const key = POINT_STORE_PREFIX + id;
+      if (Object.keys(details).length) localStorage.setItem(key, JSON.stringify(details));
+      else localStorage.removeItem(key);
+      pendingPointDetails.delete(id);
+    }
   } catch {
     say('No se pudo guardar en este celular. Envía tus datos antes de cerrar.');
+  }
+}
+
+function pointDetails(id) {
+  if (pendingPointDetails.has(id)) return pendingPointDetails.get(id);
+  try {
+    return JSON.parse(localStorage.getItem(POINT_STORE_PREFIX + id)) || {};
+  } catch {
+    return {};
   }
 }
 
@@ -104,10 +122,15 @@ function finish(type, coords) {
 }
 
 function edit(f) {
-  $('editTitle').textContent = f.type === 'point' ? 'Punto' : 'Línea';
+  const isPoint = f.type === 'point';
+  $('editTitle').textContent = isPoint ? 'Punto' : 'Línea';
   $('editName').value = f.name;
+  $('editName').enterKeyHint = isPoint ? 'next' : 'done';
+  $('pointFields').hidden = !isPoint;
+  const details = isPoint ? pointDetails(f.id) : {};
+  for (const input of pointFields) input.value = details[input.name] || '';
   $('editNote').value = f.note;
-  $('editInfo').textContent = f.type === 'point'
+  $('editInfo').textContent = isPoint
     ? Geo.fmt(f.coords[0])
     : `${f.coords.length} vértices, ${Geo.fmtLength(Geo.length(f.coords))}`;
   const dialog = $('editDialog');
@@ -116,10 +139,17 @@ function edit(f) {
     if (dialog.returnValue === 'delete') {
       if (!confirm(`¿Borrar "${f.name}"?`)) return;
       features = features.filter((x) => x !== f);
+      if (isPoint) pendingPointDetails.set(f.id, {});
     } else {
       // Guardar, Enter o cerrar con "atrás": conserva lo escrito.
       f.name = $('editName').value.trim() || f.name;
       f.note = $('editNote').value.trim();
+      if (isPoint) {
+        const entries = pointFields.map((input) => [input.name, input.value.trim()]);
+        if (entries.some(([name, value]) => value !== (details[name] || ''))) {
+          pendingPointDetails.set(f.id, Object.fromEntries(entries.filter(([, value]) => value)));
+        }
+      }
     }
     save();
     render();
@@ -127,9 +157,16 @@ function edit(f) {
   };
   dialog.showModal();
 }
-// El primer botón del formulario es "Borrar": Enter en el nombre debe guardar.
-$('editName').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') { e.preventDefault(); $('editDialog').close('save'); }
+// Enter avanza por la ficha del punto y guarda el nombre de una línea.
+$('editDialog').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.isComposing || e.target.tagName !== 'INPUT') return;
+  e.preventDefault();
+  if (e.target.enterKeyHint === 'next') {
+    const next = pointFields[pointFields.indexOf(e.target) + 1] || $('editNote');
+    next.focus();
+  } else {
+    $('editDialog').close('save');
+  }
 });
 
 map.on('click', (e) => addVertex(e.latlng));
@@ -344,7 +381,7 @@ $('btnSend').onclick = () => {
   openSend(visible);
 };
 function openSend(visible) {
-  const text = Geo.report(visible);
+  const text = Geo.report(visible, pointDetails);
   const { canvas, count } = snapshot(visible);
   shareData = null;
   $('sendText').textContent = text;
@@ -383,12 +420,12 @@ async function copyText() {
 }
 $('btnCopy').onclick = async () => {
   $('sendHint').textContent = (await copyText())
-    ? 'Coordenadas copiadas. Ya puedes pegarlas.'
-    : 'Mantén el dedo sobre las coordenadas para copiarlas.';
+    ? 'Datos copiados. Ya puedes pegarlos.'
+    : 'Mantén el dedo sobre el texto para copiarlo.';
 };
 $('btnShare').onclick = async () => {
   // Quedan copiadas por si la app elegida solo recibe la imagen.
-  copyText().then((ok) => { if (ok) $('sendHint').textContent = 'Si no llegan las coordenadas en texto, pégalas en el mensaje.'; });
+  copyText().then((ok) => { if (ok) $('sendHint').textContent = 'Si no llegan los datos en texto, pégalos en el mensaje.'; });
   try {
     await navigator.share(shareData);
   } catch (err) {

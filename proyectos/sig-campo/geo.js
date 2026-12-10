@@ -1,3 +1,11 @@
+const POINT_FIELD_LABELS = {
+  subscriberName: 'Nombre del suscriptor',
+  address: 'Dirección',
+  meterNumber: '# del contador',
+  meterDiameter: 'Diámetro del contador',
+  routeOrder: 'Orden de ruta',
+};
+
 // Funciones puras: distancias y texto de envío.
 const Geo = {
   fmt: (p) => `${p[0].toFixed(6)}, ${p[1].toFixed(6)}`,
@@ -16,10 +24,14 @@ const Geo = {
 
   fmtLength: (m) => (m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(2)} km`),
 
-  report(features) {
+  report(features, detailsForPoint = () => ({})) {
     const out = ['Latitud, longitud (WGS84)'];
     for (const f of features) {
       out.push('', f.type === 'point' ? `📍 ${f.name}` : `📏 ${f.name} (${Geo.fmtLength(Geo.length(f.coords))})`);
+      const details = f.type === 'point' ? detailsForPoint(f.id) : {};
+      for (const [name, label] of Object.entries(POINT_FIELD_LABELS)) {
+        if (details[name]) out.push(`${label}: ${details[name]}`);
+      }
       if (f.note) out.push(f.note);
       if (f.type === 'point') {
         out.push(Geo.fmt(f.coords[0]), `https://maps.google.com/?q=${f.coords[0][0].toFixed(6)},${f.coords[0][1].toFixed(6)}`);

@@ -40,10 +40,17 @@
   <button id="btnDone" type="button" class="primary">Terminar</button>
 </nav>
 
-<dialog id="editDialog">
+<dialog id="editDialog" aria-labelledby="editTitle">
   <form method="dialog">
-    <h2 id="editTitle"></h2>
+    <h2 id="editTitle" tabindex="-1" autofocus></h2>
     <label>Nombre <input id="editName" maxlength="60" autocomplete="off" enterkeyhint="done"></label>
+    <div id="pointFields" hidden>
+      <label>Nombre del suscriptor <input name="subscriberName" autocomplete="off" enterkeyhint="next"></label>
+      <label>Dirección <input name="address" autocomplete="off" enterkeyhint="next"></label>
+      <label># del contador <input name="meterNumber" autocomplete="off" enterkeyhint="next"></label>
+      <label>Diámetro del contador <input name="meterDiameter" autocomplete="off" enterkeyhint="next"></label>
+      <label>Orden de ruta <input name="routeOrder" autocomplete="off" enterkeyhint="next"></label>
+    </div>
     <label>Nota <textarea id="editNote" rows="3" maxlength="300"></textarea></label>
     <p id="editInfo" class="coords"></p>
     <button value="send" class="big">Enviar este</button>
@@ -70,11 +77,11 @@
 <dialog id="sendDialog">
   <h2>Enviar</h2>
   <img id="preview" alt="Imagen del mapa con las coordenadas">
-  <h3>Coordenadas en texto</h3>
+  <h3>Datos en texto</h3>
   <pre id="sendText"></pre>
-  <button id="btnCopy" type="button" class="big">Copiar coordenadas</button>
+  <button id="btnCopy" type="button" class="big">Copiar datos</button>
   <p id="sendHint" role="status"></p>
-  <button id="btnShare" type="button" class="primary big">Enviar imagen y coordenadas</button>
+  <button id="btnShare" type="button" class="primary big">Enviar imagen y datos</button>
   <p id="fallback" hidden>Este equipo no envía la imagen directamente. Descárgala y adjúntala al mensaje.</p>
   <div class="row wrap">
     <a id="lnkWhatsapp" target="_blank" rel="noopener">Texto por WhatsApp</a>

@@ -100,6 +100,7 @@ dialog {
 }
 dialog::backdrop { background: rgb(0 0 0 / .55); }
 h2 { margin: 0 0 12px; font-size: 26px; }
+#editTitle:focus { outline: none; }
 .big { width: 100%; min-height: 64px; font-size: 21px; }
 label { display: block; margin-bottom: 10px; font-weight: 600; }
 input, textarea, select {
